@@ -212,7 +212,7 @@ class KlaviyoClient
      *
      * @throws InvalidArgumentException
      */
-    public function identify(KlaviyoIdentity|string|array $identity = null)
+    public function identify(KlaviyoIdentity|string|array|null $identity = null)
     {
         if (! $this->isEnabled()) {
             return;

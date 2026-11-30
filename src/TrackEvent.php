@@ -13,10 +13,10 @@ class TrackEvent
     public Carbon $timestamp;
 
     public function __construct(
-        public string                $metric_name,
-        public array                 $payload = [],
-        KlaviyoIdentity|string|array $identity = null,
-        Carbon                       $time = null
+        public string                     $metric_name,
+        public array                      $payload = [],
+        KlaviyoIdentity|string|array|null $identity = null,
+        ?Carbon                           $time = null
     )
     {
         $this->id = Str::uuid()->toString();
@@ -25,10 +25,10 @@ class TrackEvent
     }
 
     public static function make(
-        string                       $metric_name,
-        array                        $payload = [],
-        KlaviyoIdentity|string|array $identity = null,
-        Carbon                       $timestamp = null
+        string                            $metric_name,
+        array                             $payload = [],
+        KlaviyoIdentity|string|array|null $identity = null,
+        ?Carbon                           $timestamp = null
     ): TrackEvent
     {
         return new static($metric_name, $payload, $identity, $timestamp);
@@ -104,7 +104,7 @@ class TrackEvent
      * @return TrackEvent
      * @deprecated $timestamp
      */
-    public function setTimestamp(Carbon $timestamp = null): TrackEvent
+    public function setTimestamp(?Carbon $timestamp = null): TrackEvent
     {
         $this->timestamp = $timestamp;
 
